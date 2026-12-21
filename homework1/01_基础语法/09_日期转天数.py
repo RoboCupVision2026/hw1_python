@@ -16,8 +16,13 @@
 
 
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    y = int(input())
+    m = int(input())
+    d = int(input())
+    md = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:
+        md[1] = 29
+    print(sum(md[:m - 1]) + d)
 
 
 if __name__ == "__main__":

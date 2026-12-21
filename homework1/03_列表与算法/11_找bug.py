@@ -22,9 +22,48 @@
 """
 
 
+def bug():
+    a = list(range(1000))
+    for idx in range(len(a)):
+        if a[idx] % 2 == 1:
+            a.pop(idx)
+    return a
+
+
+def fix1():
+    return [x for x in range(1000) if x % 2 == 0]
+
+
+def fix2():
+    a = list(range(1000))
+    for i in range(len(a) - 1, -1, -1):
+        if a[i] % 2 == 1:
+            a.pop(i)
+    return a
+
+
+def fix3():
+    a = list(range(1000))
+    i = 0
+    while i < len(a):
+        if a[i] % 2 == 1:
+            a.pop(i)
+        else:
+            i += 1
+    return a
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    print("bug：正序遍历时 pop 会让后面的元素前移，下一个元素被跳过；range 长度固定，继续访问会索引越界")
+    try:
+        bug()
+    except IndexError as e:
+        print(type(e).__name__, str(e))
+    r1 = fix1()
+    r2 = fix2()
+    r3 = fix3()
+    print(len(r1), len(r2), len(r3))
+    print(r1 == r2 == r3)
 
 
 if __name__ == "__main__":

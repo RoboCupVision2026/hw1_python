@@ -16,8 +16,17 @@
 
 
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    n = int(input())
+    s = str(n)
+    m = n
+    cnt = 0
+    rev = ""
+    while m > 0:
+        rev += str(m % 10)
+        m //= 10
+        cnt += 1
+    print(cnt, rev)
+    print(cnt == len(s) and rev == s[::-1])
 
 
 if __name__ == "__main__":

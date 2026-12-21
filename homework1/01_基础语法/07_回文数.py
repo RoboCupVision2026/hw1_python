@@ -14,8 +14,8 @@
 
 
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    s = input().strip()
+    print("是回文数" if s == s[::-1] else "不是回文数")
 
 
 if __name__ == "__main__":

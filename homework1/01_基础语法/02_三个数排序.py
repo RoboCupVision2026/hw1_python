@@ -16,11 +16,27 @@
     - 输出格式如：`1 2 3`。
 """
 
+def swap(a , b):
+    tmp = a
+    a = b
+    b = tmp
+    return a , b
 
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
-
+    x = int(input())
+    y = int(input())
+    z = int(input())
+    expected = sorted([x, y, z])
+    if x > y:
+        x, y = swap(x, y)
+    if y > z:
+        if x > z:
+            y, z = swap(y, z)
+            x, y = swap(x, y)
+        else:
+            y, z = swap(y, z)
+    print(x,y,z)
+    print([x, y, z] == expected)
 
 if __name__ == "__main__":
     solve()

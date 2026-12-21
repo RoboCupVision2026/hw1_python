@@ -15,9 +15,20 @@
 """
 
 
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    p = Path(__file__).parent / "test.txt"
+    old = p.read_text(encoding="utf-8")
+    with open(p, "a", encoding="utf-8") as f:
+        f.write("python")
+    new = "python" + old + "python"
+    p.write_text(new, encoding="utf-8")
+    print("修改前:")
+    print(old)
+    print("修改后:")
+    print(new)
 
 
 if __name__ == "__main__":

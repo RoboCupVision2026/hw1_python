@@ -16,9 +16,34 @@
 """
 
 
+import random
+import string
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    n = int(input())
+    m = int(input())
+    d = Path(__file__).parent / "test"
+    d.mkdir(exist_ok=True)
+    chars = string.ascii_letters + string.digits
+    names = set()
+    while len(names) < n:
+        name = "".join(random.choices(chars, k=8)) + ".txt"
+        if not (d / name).exists():
+            names.add(name)
+    for name in names:
+        lines = ["".join(random.choices(chars, k=20)) for _ in range(m)]
+        (d / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    files = [p for p in d.iterdir() if p.is_file()]
+    print(sorted(p.name for p in files))
+    for p in files:
+        if p.stem.endswith("-python"):
+            continue
+        lines = p.read_text(encoding="utf-8").splitlines()
+        p.write_text("\n".join(line + "-python" for line in lines) + "\n", encoding="utf-8")
+        p.rename(d / f"{p.stem}-python{p.suffix}")
+    print(sorted(p.name for p in d.iterdir() if p.is_file()))
 
 
 if __name__ == "__main__":

@@ -16,9 +16,13 @@
 """
 
 
+def leap(y):
+    return (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    y = int(input())
+    print("是闰年" if leap(y) else "不是闰年")
 
 
 if __name__ == "__main__":

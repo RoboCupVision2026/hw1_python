@@ -17,9 +17,26 @@
 """
 
 
+import random
+import string
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    n = int(input())
+    d = Path(__file__).parent
+    src = d / "test.txt"
+    dst = d / "copy_test.txt"
+    chars = [c for c in string.printable if c.isprintable()]
+    lines = ["".join(random.choice(chars) for _ in range(random.randint(10, 30))) for _ in range(n)]
+    with open(src, "w", encoding="utf-8") as f:
+        for line in lines:
+            f.write(line + "\n")
+    with open(src, encoding="utf-8") as f, open(dst, "w", encoding="utf-8") as g:
+        for line in f:
+            g.write(line)
+    print(len(lines))
+    print(src.read_text(encoding="utf-8") == dst.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

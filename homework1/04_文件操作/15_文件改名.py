@@ -14,9 +14,20 @@
 """
 
 
+import random
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    d = Path(__file__).parent / "img"
+    files = [p for p in d.iterdir() if p.is_file()]
+    pngs = [p for p in files if p.suffix == ".png"]
+    print(len(files), len(pngs), len(files) - len(pngs))
+    for p in random.sample(pngs, min(50, len(pngs))):
+        p.rename(p.with_suffix(".jpg"))
+    files = [p for p in d.iterdir() if p.is_file()]
+    pngs = [p for p in files if p.suffix == ".png"]
+    print(len(files), len(pngs), len(files) - len(pngs))
 
 
 if __name__ == "__main__":

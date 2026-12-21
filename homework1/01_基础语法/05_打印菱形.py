@@ -22,9 +22,11 @@
 """
 
 
-def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+def solve(n=7):
+    for i in range(1, n + 1, 2):
+        print(("*" * i).center(n))
+    for i in range(n - 2, 0, -2):
+        print(("*" * i).center(n))
 
 
 if __name__ == "__main__":

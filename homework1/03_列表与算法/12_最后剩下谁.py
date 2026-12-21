@@ -15,9 +15,26 @@
 """
 
 
+def jose(n, k):
+    a = list(range(1, n + 1))
+    i = 0
+    while len(a) > 1:
+        i = (i + k - 1) % len(a)
+        a.pop(i)
+    return a[0]
+
+
+def f(n, k):
+    r = 0
+    for i in range(2, n + 1):
+        r = (r + k) % i
+    return r + 1
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    r = jose(233, 3)
+    print(r)
+    print(r == f(233, 3))
 
 
 if __name__ == "__main__":

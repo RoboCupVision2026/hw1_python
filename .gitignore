@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 data.txt
+test.txt
 copy_test.txt
 test/
 img/

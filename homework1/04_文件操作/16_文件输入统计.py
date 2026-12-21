@@ -15,9 +15,20 @@
 """
 
 
+import random
+import statistics
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    p = Path(__file__).parent / "data.txt"
+    rows = [[random.randint(1, 100) for _ in range(3)] for _ in range(10)]
+    p.write_text("\n".join(",".join(map(str, r)) for r in rows) + "\n", encoding="utf-8")
+    a = [int(line.split(",")[1]) for line in p.read_text(encoding="utf-8").splitlines()]
+    print("最大值:", max(a))
+    print("最小值:", min(a))
+    print("平均值:", f"{sum(a) / len(a):.2f}")
+    print("中位数:", statistics.median(a))
 
 
 if __name__ == "__main__":

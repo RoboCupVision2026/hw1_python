@@ -15,9 +15,22 @@
 """
 
 
+import random
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    d = Path(__file__).parent / "img"
+    d.mkdir(exist_ok=True)
+    chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    files = [p for p in d.iterdir() if p.is_file()]
+    while len(files) < 100:
+        name = "".join(random.choices(chars, k=4)) + ".png"
+        p = d / name
+        if not p.exists():
+            p.touch()
+            files.append(p)
+    print(len(files))
 
 
 if __name__ == "__main__":

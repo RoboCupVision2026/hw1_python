@@ -15,9 +15,16 @@
 """
 
 
+from itertools import zip_longest
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    d = Path(__file__).parent
+    a = (d / "test.txt").read_text(encoding="utf-8").splitlines()
+    b = (d / "copy_test.txt").read_text(encoding="utf-8").splitlines()
+    diff = [i + 1 for i, (x, y) in enumerate(zip_longest(a, b)) if x != y]
+    print(diff)
 
 
 if __name__ == "__main__":

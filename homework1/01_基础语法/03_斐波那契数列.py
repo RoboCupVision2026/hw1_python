@@ -15,9 +15,15 @@
 
 
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
-
+    print(0)
+    print(1)
+    cur = 1
+    last = 1
+    for i in range(18):
+        print(cur)
+        tmp = cur
+        cur += last
+        last = tmp
 
 if __name__ == "__main__":
     solve()

@@ -14,9 +14,19 @@
 """
 
 
+import random
+from pathlib import Path
+
+
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
+    p = Path(__file__).parent / "data.txt"
+    nums = [random.randint(1, 100) for _ in range(100000)]
+    p.write_text("\n".join(map(str, nums)) + "\n", encoding="utf-8")
+    cnt = [0] * 101
+    for n in nums:
+        cnt[n] += 1
+    print(len(nums))
+    print(cnt[1:])
 
 
 if __name__ == "__main__":

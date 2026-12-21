@@ -16,9 +16,25 @@
 
 
 def solve():
-    """TODO: 在这里完成实现（把结果打印出来 / 返回结果）。"""
-    raise NotImplementedError("还没写呢，先想清楚思路再动手 :)")
-
+    cnt = 0
+    book = []
+    legal = (1,2,3,4)
+    for i in range(1000):
+        if i < 100:
+            book.append(0)
+            continue
+        i1 = i // 100
+        i2 = (i - i1 * 100) // 10
+        i3 = i - i1 * 100 - i2 * 10
+        if i1 in legal and i2 in legal and i3 in legal and i1 != i2 and i2 != i3 and i3 != i1:
+            book.append(1)
+            cnt +=1
+        else:
+            book.append(0)
+    print(cnt)
+    for i in range(100,1000):
+        if book[i] == 1:
+            print(i)
 
 if __name__ == "__main__":
     solve()
