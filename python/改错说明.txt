@@ -1,0 +1,3 @@
+原代码的 bug：range(len(list)) 在循环开始前就把范围固定为 0 到 999。可是每次 list.pop(idx) 删除元素后，列表会变短，后面的元素前移，idx 却还在加 1，这样会跳过一些元素；最后 idx 超出列表长度，程序报 IndexError: list index out of range。
+
+改正方法：从后往前删除奇数，这样删除元素不会影响前面还没检查到的下标。
