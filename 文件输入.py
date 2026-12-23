@@ -1,13 +1,15 @@
 import random
 import os
-with open("D:\\随机数文件",'w') as f:
+mulu=os.path.dirname(os.path.abspath(__file__))
+lujing=os.path.join(mulu,"随机数文件.txt")
+with open(lujing,'w') as f:
     for i in range(10):
         a=random.randint(1,100)
         b=random.randint(1,100)
         c=random.randint(1,100)
         f.write('%d,%d,%d'%(a,b,c)+'\n')
 lie=[]
-with open("D:\\随机数文件",'r') as f:
+with open(lujing,'r') as f:
     for line in f:
         line=line.strip()
         d=line.split(",")

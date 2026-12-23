@@ -11,6 +11,9 @@ class student(person):
         self.college=college
         self.class_=class_
     def personinfo(self):
-        print(self.name,self.age,self.gender,self.college,self.class_)
-def __str__(self):
-    return(self.name,self.age,self.gender,self.college,self.class_)
+        print(self)
+    def __str__(self):
+        return"%s %d %s %s %s"%(self.name,self.age,self.gender,self.college,self.class_)
+
+s1=student('sql',18,'male','xjtu','class-1')
+s1.personinfo()
