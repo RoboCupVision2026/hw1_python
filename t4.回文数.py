@@ -1,13 +1,11 @@
-num=int(input("please enter a number:"))
-if num<=0:
+# 姓名：朱大为
+digits = input("请输入一个正整数:").strip()
+digits = digits.lstrip("0")
+if not digits.isdecimal():
     print("请输入一个正整数")
 else:
-    digits=str(num)
-    reverse_digits= digits[::-1]
-    if digits==reverse_digits:
+    reverse_digits = digits[::-1]
+    if digits == reverse_digits:
         print("回文数")
     else:
         print("不为回文数")
-
-        
-

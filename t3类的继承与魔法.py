@@ -1,26 +1,28 @@
+# 姓名：朱大为
 class Person:
-    def __init__(self,name,age,gender):
-        self.name=name 
-        self.age=age 
-        self.gender=gender
+    def __init__(self, name, age, gender):
+        self.name = name
+        self.age = age
+        self.gender = gender
 
-    def personinfo(self):
+    def personInfo(self):
         print(self.name)
         print(self.age)
         print(self.gender)
 
 class Student(Person):
-    def __init__(self,name,age,gender,college,class_):
-        super().__init__(name,age,gender)
-        self.college=college
-        self.class_=class_
-    def personinfo(self):
-        super().personinfo()
+    def __init__(self, name, age, gender, college, class_):
+        super().__init__(name, age, gender)
+        self.college = college
+        self.class_ = class_
+
+    def personInfo(self):
+        super().personInfo()
         print(self.college)
         print(self.class_)
 
     def __str__(self):
-        return(
+        return (
             f"姓名：{self.name}\n"
             f"年龄：{self.age}\n"
             f"性别：{self.gender}\n"
@@ -31,7 +33,7 @@ class Student(Person):
 person = Person("张三", 20, "男")
 
 print("Person 的信息：")
-person.personinfo()
+person.personInfo()
 
 print("\nStudent 的信息：")
 
@@ -43,10 +45,8 @@ student = Student(
     "aiar2601班"
 )
 
-student.personinfo()
+student.personInfo()
 
 print("\n使用 __str__ 方法输出：")
 
 print(student)
-
-

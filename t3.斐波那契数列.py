@@ -1,10 +1,11 @@
-print("0 1 1",end=' ')
-a=0
-b=1
-c=1
-for x in range(1,18):
-    a=b
-    b=c
-    c=a+b
-    print(c,end=' ')
- 
+# 姓名：朱大为
+a = 0
+b = 1
+c = 1
+print(a, b, c, end=" ")
+for x in range(3, 20):
+    a = b
+    b = c
+    c = a + b
+    print(c, end=' ')
+print()
